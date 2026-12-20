@@ -1,5 +1,5 @@
 // Typewriter effect: cycles through multiple roles
-const occupationRoles = ["Frontend Developer", "Digital Forensics Enthusiast", "UI/UX Designer"];
+const occupationRoles = ["Frontend Developer", "Full-Stack Builder", "Mobile & 3D Developer", "Digital Forensics Enthusiast"];
 let occupationRoleIndex = 0;
 let occupationCharIndex = 0;
 let occupationDeleting = false;
