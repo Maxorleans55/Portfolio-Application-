@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hud.css">
       <script type="text/javascript"
         src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
 </script>
@@ -15,17 +16,23 @@
       });
    })();
 </script>
-    <title>Max | Frontend Developer</title>
+    <title>Max | Developer Portfolio</title>
 </head>
 <body>
+    <div class="hud-frame" aria-hidden="true">
+        <span class="hf-corner tl"></span><span class="hf-corner tr"></span><span class="hf-corner bl"></span><span class="hf-corner br"></span>
+        <span class="hf-ruler hf-ruler-l"></span><span class="hf-ruler hf-ruler-r"></span>
+        <span class="hf-read hf-read-bl">SCROLL <b id="hudScroll">000</b>%</span>
+        <span class="hf-read hf-read-br">SECTOR <b id="hudSector">HOME</b></span>
+    </div>
 
     <header>
         <div class="logo">Max<span>.</span></div>
         <nav class="navbar" id="navbar">
             <a href="#home">Home</a>
             <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
             <a href="#education">Education</a>
-            <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
         </nav>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -35,9 +42,16 @@
 
     <section class="home" id="home">
         <div class="home-img">
+            <div class="reticle" aria-hidden="true">
+                <span class="ring ring-1"></span><span class="ring ring-2"></span><span class="ring ring-3"></span>
+                <span class="tick t-n"></span><span class="tick t-e"></span><span class="tick t-s"></span><span class="tick t-w"></span>
+                <span class="ret-label ret-label-1">ID // MAX.ORLEANS</span>
+                <span class="ret-label ret-label-2">LOCK ▸ UG-LEGON</span>
+            </div>
             <img src="main.png" alt="Max">
         </div>
         <div class="home-content">
+            <p class="hud-status"><i class="status-dot"></i> SYS.ONLINE &nbsp;·&nbsp; ACCRA 05.6°N 00.2°W &nbsp;·&nbsp; <span id="hudClock">--:--:--</span> GMT</p>
             <h1>Hi, it's <span>Max</span></h1>
             <h3 class="typing-text"><span class="im-a">I'm a</span> <b class="occupation" id="occupation"></b></h3>
             <p>Crafting clean, performant web experiences with a passion for pixel-perfect interfaces. I turn ideas into elegant, user-friendly products that make an impact.</p>
@@ -55,7 +69,7 @@
 
     <section class="skills" id="skills">
         <div class="section-header">
-            <p class="section-label">What I work with</p>
+            <p class="section-label">01 · What I work with</p>
             <h2>My <span>Skills</span></h2>
         </div>
         <div class="skills-grid">
@@ -99,7 +113,7 @@
 
 
         <div class="section-header" style="margin-top: 8rem;">
-            <p class="section-label">Pulled from my GitHub</p>
+            <p class="section-label">02 · Pulled from my GitHub</p>
             <h2>Tech <span>Stack</span></h2>
         </div>
         <div class="lang-breakdown">
@@ -145,9 +159,37 @@
             </div>
         </div>
 
-        <div class="section-header" style="margin-top: 8rem;">
-            <p class="section-label">Featured work</p>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <p class="section-label">03 · Featured work</p>
             <h2>My <span>Projects</span></h2>
+        </div>
+        <div class="helix-hud" id="helixHud" hidden>
+            <div class="helix-stage" id="helixStage" tabindex="0" role="region" aria-roledescription="3D carousel" aria-label="Projects spiral. Drag, swipe or use the arrow keys to turn it.">
+                <div class="helix-floor" aria-hidden="true"></div>
+                <div class="helix-axis" aria-hidden="true"></div>
+                <div class="helix-world" id="helixWorld"></div>
+                <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span><span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
+                <div class="hx-readout hx-readout-tl" aria-hidden="true">
+                    <span>SPIRAL.VIEW</span>
+                    <span>ROT <b id="hxRot">000.0°</b></span>
+                    <span>VEL <b id="hxVel">0.00</b></span>
+                </div>
+                <div class="hx-readout hx-readout-tr" aria-hidden="true">
+                    <span>NODE <b id="hxNode">01</b>/<b id="hxTotal">00</b></span>
+                    <span class="hx-scan"><i></i></span>
+                </div>
+                <div class="helix-controls">
+                    <button type="button" class="hx-btn" id="hxPrev" aria-label="Previous project"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" class="hx-btn" id="hxPlay" aria-label="Pause auto-spin" aria-pressed="true"><i class="fa-solid fa-pause"></i></button>
+                    <button type="button" class="hx-btn" id="hxNext" aria-label="Next project"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button type="button" class="hx-btn hx-btn-wide" id="hxList" aria-label="Show projects as a list"><i class="fa-solid fa-table-cells-large"></i> List</button>
+                </div>
+                <p class="hx-hint" aria-hidden="true">Drag to spin · click a node to focus</p>
+            </div>
+            <aside class="helix-panel" id="helixPanel" aria-live="polite"></aside>
         </div>
         <div class="projects-grid" id="projectsGrid">
             <div class="project-card">
@@ -389,12 +431,12 @@
                 </div>
             </div>
         </div>
-        <div class="projects-more"><button type="button" class="btn" id="showAllProjects">Show all projects &nbsp;<i class="fa-solid fa-chevron-down"></i></button></div>
+        <div class="projects-more"><button type="button" class="btn btn-ghost" id="backToSpiral" hidden><i class="fa-solid fa-hurricane"></i>&nbsp; Spiral view</button><button type="button" class="btn" id="showAllProjects">Show all projects &nbsp;<i class="fa-solid fa-chevron-down"></i></button></div>
     </section>
 
     <section class="education" id="education">
         <div class="section-header">
-            <p class="section-label">My background</p>
+            <p class="section-label">04 · My background</p>
             <h2>Edu<span>cation</span></h2>
         </div>
         <div class="timeline">
@@ -430,7 +472,7 @@
 
     <section class="contact" id="contact">
         <div class="section-header">
-            <p class="section-label">Get in touch</p>
+            <p class="section-label">05 · Get in touch</p>
             <h2>Contact <span>Me</span></h2>
         </div>
         <div class="contact-wrapper">
@@ -567,5 +609,6 @@
         })();
     </script>
     <script src="script.js"></script>
+    <script src="helix.js"></script>
 </body>
 </html>

@@ -32,7 +32,9 @@ A modern, fully responsive **personal portfolio website** built from scratch usi
 
 | Feature | Description |
 |--------|-------------|
-| **Dark Theme UI** | Elegant dark design with red accent palette |
+| **HUD Interface** | Heads-up-display theme: grid backdrop, scanlines, corner-bracket panels, live telemetry readouts |
+| **3D Spiral Projects** | Projects orbit a CSS 3D helix — drag/swipe with momentum, arrow keys, auto-spin, click to focus, HUD detail panel, list-view fallback |
+| **GitHub Tech Stack** | Language breakdown and categorized stack analyzed from 30+ repositories |
 |  **Typing Animation** | Hero section with animated occupation text |
 | **Spinning Glow Ring** | Conic-gradient animated ring around profile image |
 | **Skill Progress Bars** | Scroll-triggered animated skill bars |
@@ -62,7 +64,9 @@ A modern, fully responsive **personal portfolio website** built from scratch usi
 Portfolio-Application-/
 ├──  index.html       # Main HTML structure
 ├── style.css        # All styles, animations & responsive rules
-├── script.js        # EmailJS contact form logic
+├── script.js        # EmailJS contact form + typing effect
+├── hud.css          # HUD theme layer
+├── helix.js         # 3D spiral project display + HUD readouts
 ├── main.png         # Profile photo
 └── README.md        # Project documentation
 ```
