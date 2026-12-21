@@ -34,10 +34,9 @@ A modern, fully responsive **personal portfolio website** built from scratch usi
 |--------|-------------|
 | **HUD Interface** | Heads-up-display theme: grid backdrop, scanlines, corner-bracket panels, live telemetry readouts |
 | **3D Spiral Projects** | Projects orbit a CSS 3D helix — drag/swipe with momentum, arrow keys, auto-spin, click to focus, HUD detail panel, list-view fallback |
-| **GitHub Tech Stack** | Language breakdown and categorized stack analyzed from 30+ repositories |
+| **Tech Stack Console** | Radial language gauge and filterable stack modules analyzed from 45 repos; each tool shows how many projects use it and jumps to one in the spiral |
 |  **Typing Animation** | Hero section with animated occupation text |
 | **Spinning Glow Ring** | Conic-gradient animated ring around profile image |
-| **Skill Progress Bars** | Scroll-triggered animated skill bars |
 | **Education Timeline** | Clean vertical timeline with hover effects |
 | **Working Contact Form** | EmailJS integration for real email delivery |
 |  **Fully Responsive** | Mobile-first design with slide-in nav drawer |
@@ -67,6 +66,7 @@ Portfolio-Application-/
 ├── script.js        # EmailJS contact form + typing effect
 ├── hud.css          # HUD theme layer
 ├── helix.js         # 3D spiral project display + HUD readouts
+├── stack.js         # Tech stack gauge, filters and tool → project links
 ├── main.png         # Profile photo
 └── README.md        # Project documentation
 ```

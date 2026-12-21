@@ -288,6 +288,13 @@
         scrollTilt = Math.max(-1, Math.min(1, c)) * 10;
     }, { passive: true });
 
+    /* lets other widgets (the tech stack) spin the spiral to a project */
+    window.helixFocus = function (i) {
+        setView(true);
+        goTo(i);
+        lastInteract = performance.now() + 4000;   // hold on it a little longer before auto-spin resumes
+    };
+
     setView(true);
     visible = true;
     requestAnimationFrame(frame);
