@@ -735,3 +735,68 @@ nav.navbar a.nav-3d { color: var(--hud); }
     .spine-sub { font-size: 1rem; letter-spacing: 0.08em; }
     .spine-full { right: 1.4rem; bottom: 1.4rem; }
 }
+
+/* ═════════════ FRAMELESS: no boxed panels anywhere ═════════════
+   Content sits straight on the 3D scene. Structure comes from type,
+   hairline rules and spacing instead of bordered cards. */
+.console, .stack-mod, .stack-readouts, .readout, .timeline-card, .contact-form,
+.lang-breakdown, .stack-card, .skill-card, .project-card, .helix-panel {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+}
+.has-bg3d .console, .has-bg3d .timeline-card, .has-bg3d .contact-form { background: none !important; }
+.stack-mod::before, .readout::before { display: none !important; }
+.skill-card:hover, .stack-card:hover, .timeline-card:hover, .project-card:hover, .stack-mod:hover { transform: none; box-shadow: none !important; }
+
+/* readability straight over the scene */
+.stack, .education, .contact, .projects { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 18px rgba(0, 0, 0, 0.75); }
+
+/* stats: open numbers separated by thin vertical rules */
+.stack-readouts { padding: 0; margin-bottom: 4rem; }
+.readout { padding: 0.4rem 2.4rem 0.4rem 0; }
+.readout + .readout { border-left: 1px solid var(--line) !important; padding-left: 2.4rem; }
+.readout b { font-size: 4rem; color: var(--text); }
+
+/* consoles: no padding box, just a header rule */
+.console { padding: 0 !important; }
+.stack-hud { gap: 5rem; }
+.console-head { border-bottom: 1px solid var(--line); }
+
+/* modules: a heading with a hairline under it, tools below */
+.stack-mods { gap: 3rem 4rem; }
+.stack-mod { padding: 0 !important; }
+.mod-head { padding-bottom: 1rem; margin-bottom: 1.4rem; border-bottom: 1px dashed var(--line); }
+.mod-count { border: 0; padding: 0; }
+
+/* education: entries hang off the timeline line, no card */
+.timeline-card { padding: 0.6rem 0 0.6rem 1rem !important; }
+.timeline-item { margin-bottom: 5rem; }
+.timeline-card:hover { transform: translateX(4px); }
+
+/* contact: open form with underline fields */
+.contact-form { padding: 0 !important; }
+.form-group input, .form-group textarea {
+    background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--line-strong) !important;
+    border-radius: 0 !important; padding: 1.2rem 0.2rem !important;
+}
+.form-group input:focus, .form-group textarea:focus { border-bottom-color: var(--hud) !important; box-shadow: 0 1px 0 0 var(--hud) !important; }
+
+/* projects: the 3D view runs edge to edge with no frame */
+.spine-embed { border: 0 !important; box-shadow: none !important; background: transparent !important; margin: 0 -9%; height: min(92vh, 90rem); }
+.spine-embed .hud-corner { display: none; }
+.spine-embed::before { color: var(--text-muted); }
+@media (max-width: 600px) { .spine-embed { margin: 0 -4%; } .readout { padding: 0.4rem 1.2rem; } .readout + .readout { padding-left: 1.2rem; } }
+.spine-embed iframe {
+    -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-composite: intersect;
+}
+.spine-full { background: transparent; bottom: 11%; right: 6%; }
+@media (max-width: 600px) { .spine-full { bottom: 10%; right: 1.4rem; } }
+.has-bg3d.bg-deep .bg3d { opacity: 0.38; }
+.bg3d { transition: opacity 0.9s ease; }

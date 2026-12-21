@@ -33,6 +33,9 @@
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(send); } };
     window.addEventListener('scroll', queue, { passive: true });
+    // full strength behind the hero, dimmed under the frameless content sections so text stays readable
+    const deep = () => document.documentElement.classList.toggle('bg-deep', window.scrollY > window.innerHeight * 0.55);
+    window.addEventListener('scroll', deep, { passive: true }); deep();
     window.addEventListener('resize', queue);
     window.addEventListener('pointermove', (e) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; queue(); }, { passive: true });
     frame.addEventListener('load', () => { frame.classList.add('is-ready'); send(); });
