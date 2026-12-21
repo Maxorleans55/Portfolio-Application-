@@ -33,8 +33,8 @@ A modern, fully responsive **personal portfolio website** built from scratch usi
 | Feature | Description |
 |--------|-------------|
 | **HUD Interface** | Heads-up-display theme: grid backdrop, scanlines, corner-bracket panels, live telemetry readouts |
-| **3D Spiral Projects** | Projects orbit a CSS 3D helix — drag/swipe with momentum, arrow keys, auto-spin, click to focus, HUD detail panel, list-view fallback |
-| **3D Background** | The whole page sits on a live Three.js scene: a quantum-computer core with spiralling fibre cables and particle clouds that the camera travels down as you scroll |
+| **3D Projects** | The Projects section is the immersive 3D view itself: cards spin around the quantum core (drag sideways, swipe, ← →), click to open; plain cards only appear without WebGL |
+| **3D Background** | The whole page sits on a live Three.js scene: a quantum-computer core with spiralling fibre cables and clouds of voxel data fragments that the camera travels down as you scroll |
 | **3D Work View** | Immersive full-screen page (`work/`): projects on glass cards spiralling around the quantum core, built on [spine-portfolio](https://github.com/qinxinyu0408/spine-portfolio) |
 | **Tech Stack Console** | Radial language gauge and filterable stack modules analyzed from 45 repos; each tool shows how many projects use it and jumps to one in the spiral |
 |  **Typing Animation** | Hero section with animated occupation text |
@@ -67,7 +67,8 @@ Portfolio-Application-/
 ├── style.css        # All styles, animations & responsive rules
 ├── script.js        # EmailJS contact form + typing effect
 ├── hud.css          # HUD theme layer
-├── helix.js         # 3D spiral project display + HUD readouts
+├── hud.js           # HUD readouts (clock, scroll %, sector)
+├── projects.js      # Embeds the 3D projects view, tool → project links, no-WebGL fallback
 ├── stack.js         # Tech stack gauge, filters and tool → project links
 ├── bg3d.js          # Full-page 3D background (loads work/ in background mode)
 ├── work/            # 3D scene + immersive project view (Three.js); see work/README.md

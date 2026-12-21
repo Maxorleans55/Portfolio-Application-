@@ -238,35 +238,15 @@
         <div class="section-header">
             <p class="section-label">03 · Featured work</p>
             <h2>My <span>Projects</span></h2>
-            <a class="spine-cta" href="work/index.html"><span class="spine-cta-dot"></span>Enter the immersive 3D spine view <i class="fa-solid fa-arrow-right"></i></a>
+            <p class="spine-sub">Drag sideways, swipe or use <kbd>←</kbd> <kbd>→</kbd> to spin · click the front card to open it</p>
         </div>
-        <div class="helix-hud" id="helixHud" hidden>
-            <div class="helix-stage" id="helixStage" tabindex="0" role="region" aria-roledescription="3D carousel" aria-label="Projects spiral. Drag, swipe or use the arrow keys to turn it.">
-                <div class="helix-floor" aria-hidden="true"></div>
-                <div class="helix-axis" aria-hidden="true"></div>
-                <div class="helix-world" id="helixWorld"></div>
-                <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span><span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
-                <div class="hx-readout hx-readout-tl" aria-hidden="true">
-                    <span>SPIRAL.VIEW</span>
-                    <span>ROT <b id="hxRot">000.0°</b></span>
-                    <span>VEL <b id="hxVel">0.00</b></span>
-                </div>
-                <div class="hx-readout hx-readout-tr" aria-hidden="true">
-                    <span>NODE <b id="hxNode">01</b>/<b id="hxTotal">00</b></span>
-                    <span class="hx-scan"><i></i></span>
-                </div>
-                <div class="helix-controls">
-                    <button type="button" class="hx-btn" id="hxPrev" aria-label="Previous project"><i class="fa-solid fa-chevron-left"></i></button>
-                    <button type="button" class="hx-btn" id="hxPlay" aria-label="Pause auto-spin" aria-pressed="true"><i class="fa-solid fa-pause"></i></button>
-                    <button type="button" class="hx-btn" id="hxNext" aria-label="Next project"><i class="fa-solid fa-chevron-right"></i></button>
-                    <button type="button" class="hx-btn hx-btn-wide" id="hxList" aria-label="Show projects as a list"><i class="fa-solid fa-table-cells-large"></i> List</button>
-                    <a class="hx-btn hx-btn-wide hx-btn-hot" href="work/index.html" aria-label="Open the immersive 3D spine view of my projects"><i class="fa-solid fa-cube"></i> Spine 3D</a>
-                </div>
-                <p class="hx-hint" aria-hidden="true">Drag to spin · click a node to focus</p>
-            </div>
-            <aside class="helix-panel" id="helixPanel" aria-live="polite"></aside>
+        <div class="spine-embed" id="spineEmbed">
+            <iframe id="spineFrame" src="work/index.html?embed" title="My projects: interactive 3D view. Use the left and right arrow keys to spin, Enter to open." loading="lazy" allow="fullscreen"></iframe>
+            <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span><span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
+            <a class="spine-full" href="work/index.html"><i class="fa-solid fa-expand"></i> Full screen</a>
         </div>
-        <div class="projects-grid" id="projectsGrid">
+        <!-- Project data: the 3D view (work/sync-content.py) and the tech stack read these cards. Shown only when WebGL is unavailable. -->
+        <div class="projects-grid" id="projectsGrid" hidden>
             <div class="project-card">
                 <div class="project-header">
                     <i class="fa-solid fa-school"></i>
@@ -506,7 +486,7 @@
                 </div>
             </div>
         </div>
-        <div class="projects-more"><button type="button" class="btn btn-ghost" id="backToSpiral" hidden><i class="fa-solid fa-hurricane"></i>&nbsp; Spiral view</button><button type="button" class="btn" id="showAllProjects">Show all projects &nbsp;<i class="fa-solid fa-chevron-down"></i></button></div>
+        <!-- /projectsGrid -->
     </section>
 
     <section class="education" id="education">
@@ -659,22 +639,9 @@
 
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
-    <script>
-        (function(){
-            const grid = document.getElementById('projectsGrid');
-            const btn = document.getElementById('showAllProjects');
-            const cards = grid.querySelectorAll('.project-card');
-            const LIMIT = 9;
-            if (cards.length <= LIMIT) { btn.parentElement.remove(); return; }
-            cards.forEach((c, i) => { if (i >= LIMIT) c.classList.add('is-hidden'); });
-            btn.addEventListener('click', () => {
-                const open = grid.classList.toggle('show-all');
-                btn.innerHTML = open ? 'Show fewer &nbsp;<i class="fa-solid fa-chevron-up"></i>' : 'Show all projects &nbsp;<i class="fa-solid fa-chevron-down"></i>';
-            });
-        })();
-    </script>
     <script src="script.js"></script>
-    <script src="helix.js"></script>
+    <script src="hud.js"></script>
+    <script src="projects.js"></script>
     <script src="stack.js"></script>
     <script src="bg3d.js"></script>
 </body>

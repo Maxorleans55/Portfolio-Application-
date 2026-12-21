@@ -44,7 +44,7 @@ def text(fragment):
 def main():
     page = open(SRC, encoding="utf-8").read()
     grid = page[page.index('id="projectsGrid"'):]
-    grid = grid[: grid.index('<div class="projects-more">')]
+    grid = grid[: grid.index('<!-- /projectsGrid -->')]
     cards = []
     for block in grid.split('<div class="project-card">')[1:]:
         h3 = re.search(r"<h3>(.*?)</h3>", block, re.S).group(1)

@@ -141,9 +141,7 @@
         if (!tool) return;
         const idx = tool._hits[tool._next % tool._hits.length];   // repeated clicks cycle through matches
         tool._next++;
-        const stage = document.getElementById('helixStage');
-        if (stage) stage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-        if (window.helixFocus) window.helixFocus(idx);
+        if (window.helixFocus) window.helixFocus(idx);   // projects.js scrolls to the 3D view and spins it
     });
 
     /* ── Category filters ── */

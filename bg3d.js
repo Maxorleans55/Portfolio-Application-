@@ -36,4 +36,14 @@
     window.addEventListener('resize', queue);
     window.addEventListener('pointermove', (e) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; queue(); }, { passive: true });
     frame.addEventListener('load', () => { frame.classList.add('is-ready'); send(); });
+
+    // pause the background while the projects' own 3D view fills the screen, so only one scene renders
+    const embed = document.getElementById('spineEmbed');
+    if (embed) {
+        new IntersectionObserver((entries) => {
+            const covered = entries[0].intersectionRatio > 0.55;
+            frame.classList.toggle('is-paused', covered);
+            if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'bg3d', pause: covered }, '*');
+        }, { threshold: [0, 0.55, 1] }).observe(embed);
+    }
 })();

@@ -696,3 +696,42 @@ nav.navbar a.nav-3d { color: var(--hud); }
 .has-bg3d .section-header h2 { text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9); }
 .has-bg3d .console, .has-bg3d .timeline-card, .has-bg3d .contact-form, .has-bg3d .helix-panel { background-color: rgba(8, 9, 12, 0.78); }
 .has-bg3d .helix-stage { background: radial-gradient(ellipse 45% 55% at 50% 50%, rgba(255, 90, 90, 0.08), transparent 70%), rgba(5, 6, 8, 0.72); }
+
+/* ── Projects: embedded 3D view (projects.js, work/index.html?embed) ── */
+.spine-sub {
+    margin-top: 1.6rem; font: 500 1.15rem/1.6 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+}
+.spine-sub kbd {
+    font: inherit; color: var(--hud); border: 1px solid var(--line-strong); padding: 0.1rem 0.6rem; margin: 0 0.1rem;
+}
+.spine-embed {
+    position: relative; z-index: 1;
+    height: min(86vh, 84rem); min-height: 52rem;
+    border: 1px solid var(--line-strong);
+    background: #03070a;
+    box-shadow: 0 0 0 1px rgba(255, 107, 107, 0.06), 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 90, 90, 0.08);
+}
+.spine-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 1s ease; }
+.spine-embed.is-ready iframe { opacity: 1; }
+.spine-embed::before {   /* loading readout until the scene is up */
+    content: 'LOADING 3D VIEW…'; position: absolute; inset: 0; display: grid; place-items: center;
+    font: 500 1.2rem/1 var(--mono); letter-spacing: 0.3em; color: var(--text-muted);
+}
+.spine-embed .hud-corner { z-index: 2; }
+.spine-full {
+    position: absolute; z-index: 3; right: 2.4rem; bottom: 2.4rem;
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    font: 500 1.1rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text); padding: 1rem 1.4rem; background: rgba(7, 8, 10, 0.75); border: 1px solid var(--line-strong);
+    clip-path: polygon(0.7rem 0, 100% 0, 100% calc(100% - 0.7rem), calc(100% - 0.7rem) 100%, 0 100%, 0 0.7rem);
+    transition: background 0.2s, color 0.2s;
+}
+.spine-full i { color: var(--hud); }
+.spine-full:hover { background: var(--hud); color: #0a0a0a; }
+.spine-full:hover i { color: #0a0a0a; }
+.bg3d.is-paused { opacity: 0.35; }
+@media (max-width: 600px) {
+    .spine-embed { height: 78vh; min-height: 46rem; margin: 0 -4%; border-left: 0; border-right: 0; }
+    .spine-sub { font-size: 1rem; letter-spacing: 0.08em; }
+    .spine-full { right: 1.4rem; bottom: 1.4rem; }
+}
