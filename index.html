@@ -32,7 +32,6 @@
             <a href="#home">Home</a>
             <a href="#stack">Stack</a>
             <a href="#projects">Projects</a>
-            <a href="work/index.html" class="nav-3d">3D Work</a>
             <a href="#education">Education</a>
             <a href="#contact">Contact</a>
         </nav>
@@ -235,15 +234,16 @@
     </section>
 
     <section class="projects" id="projects">
-        <div class="section-header">
-            <p class="section-label">03 · Featured work</p>
-            <h2>My <span>Projects</span></h2>
-            <p class="spine-sub">Drag sideways, swipe or use <kbd>←</kbd> <kbd>→</kbd> to spin · click the front card to open it</p>
-        </div>
-        <div class="spine-embed" id="spineEmbed">
-            <iframe id="spineFrame" src="work/index.html?embed" title="My projects: interactive 3D view. Use the left and right arrow keys to spin, Enter to open." loading="lazy" allow="fullscreen"></iframe>
-            <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span><span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
-            <a class="spine-full" href="work/index.html"><i class="fa-solid fa-expand"></i> Full screen</a>
+        <div class="proj-track" id="projTrack">
+            <div class="proj-stage">
+                <div class="section-header proj-header">
+                    <p class="section-label">03 · Featured work</p>
+                    <h2>My <span>Projects</span></h2>
+                </div>
+                <aside class="proj-panel" id="projPanel" aria-live="polite"></aside>
+                <nav class="proj-index" id="projIndex" aria-label="Jump to a project"></nav>
+                <p class="proj-hint" aria-hidden="true"><span class="proj-hint-arrow"></span>Scroll to browse projects</p>
+            </div>
         </div>
         <!-- Project data: the 3D view (work/sync-content.py) and the tech stack read these cards. Shown only when WebGL is unavailable. -->
         <div class="projects-grid" id="projectsGrid" hidden>
@@ -641,6 +641,7 @@
     </script>
     <script src="script.js"></script>
     <script src="hud.js"></script>
+    <script src="reveal.js"></script>
     <script src="projects.js"></script>
     <script src="stack.js"></script>
     <script src="bg3d.js"></script>

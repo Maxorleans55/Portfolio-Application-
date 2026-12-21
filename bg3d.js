@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
    Full-page 3D background
-   Loads the 3D scene (work/index.html in ?bg mode: quantum core +
+   Loads the 3D scene (work/index.html in ?bg mode: quantum core, project cards in the Projects section +
    particle clouds, no cards) in a fixed layer behind the page and
    streams it the page's scroll position and the mouse, so the
    camera travels down the helix as you scroll.
@@ -29,24 +29,17 @@
         queued = false;
         if (!frame.contentWindow) return;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        frame.contentWindow.postMessage({ type: 'bg3d', progress: max > 0 ? window.scrollY / max : 0, mx, my }, '*');
+        const ps = window.projectState ? window.projectState() : { cards: false };
+        frame.contentWindow.postMessage(Object.assign({ type: 'bg3d', progress: max > 0 ? window.scrollY / max : 0, mx, my }, ps), '*');
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(send); } };
     window.addEventListener('scroll', queue, { passive: true });
     // full strength behind the hero, dimmed under the frameless content sections so text stays readable
-    const deep = () => document.documentElement.classList.toggle('bg-deep', window.scrollY > window.innerHeight * 0.55);
+    const deep = () => document.documentElement.classList.toggle('bg-deep', window.scrollY > window.innerHeight * 0.55 && !(window.projectState && window.projectState().cards));
     window.addEventListener('scroll', deep, { passive: true }); deep();
     window.addEventListener('resize', queue);
     window.addEventListener('pointermove', (e) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; queue(); }, { passive: true });
     frame.addEventListener('load', () => { frame.classList.add('is-ready'); send(); });
 
-    // pause the background while the projects' own 3D view fills the screen, so only one scene renders
-    const embed = document.getElementById('spineEmbed');
-    if (embed) {
-        new IntersectionObserver((entries) => {
-            const covered = entries[0].intersectionRatio > 0.55;
-            frame.classList.toggle('is-paused', covered);
-            if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'bg3d', pause: covered }, '*');
-        }, { threshold: [0, 0.55, 1] }).observe(embed);
-    }
+    // (projects now play inside this same scene: see projects.js)
 })();

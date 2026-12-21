@@ -297,6 +297,7 @@ let fmx=.5,fmy=.5,fvx=0,fvy=0;
 // ── state
 const N=CARDS.length; let p=parseFloat(Q.get('p')||'0'), target=p, idle=0, last=0, burst=0, gStart=p, arrive=0, shown=Math.round(p);
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b), cur=document.getElementById('cur');
+let cardsOn=!BG, cardsA=BG?0:1, rigX=0, rigY=0;                 // background mode: cards appear only while the page is in its Projects section
 function go(i){ target=clamp(i,0,N-1); gStart=target; idle=0; }
 // continuous scroll with inertia: about 1000 px of wheel travel per card, no snapping while the hand is moving
 addEventListener('wheel',e=>{ if(EMBED&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)) return; const k=e.deltaMode===1?33:e.deltaMode===2?innerHeight:1, d=(EMBED?e.deltaX:e.deltaY+e.deltaX)*k, now=performance.now(); if(now-idle>300) gStart=Math.round(target); target=clamp(target+d*.0024*OPT.scrollSpeed,-.15,N-1+.15); idle=now; },{passive:true});
@@ -325,14 +326,18 @@ function tick(ms){ const t=ms/1000, dt=Math.min(.05,Math.max(.001,t-last)); last
   p+=(target-p)*(1-Math.exp(-dt*16));                                   // follows the hand closely, so a steady swipe turns it at a steady speed
   const now_i=clamp(Math.round(p),0,N-1); if(now_i!==shown){ shown=now_i; arrive=1; revealIdx=-1; } arrive*=Math.exp(-dt*4.5);
   rig.rotation.y=-p*STEP+.04; rig.position.y=p*DY+.28;                   // the camera appears to travel down the spine
-  if(BG) rig.position.x=cam.aspect>1.15?Math.min(7.6,3.1*cam.aspect):0;         // as a page background, keep the core off to the right of the text
+  cardsA+=((cardsOn?1:0)-cardsA)*(1-Math.exp(-dt*3.2));
+  if(BG){ const wide=cam.aspect>1.15, goal=cardsOn?(wide?-3.2:0):(wide?Math.min(7.6,3.1*cam.aspect):0);   // core to the right of the text; cards left of the detail panel
+    rigX+=(goal-rigX)*(1-Math.exp(-dt*3)); rig.position.x=rigX;
+    rigY+=(((cardsOn&&!wide)?1.6:0)-rigY)*(1-Math.exp(-dt*3)); rig.position.y+=rigY; }   // phones: lift the cards above the detail panel
   smx+=(mx-smx)*.06; smy+=(my-smy)*.06;
   if(Math.random()<dt*.22) burst=1; burst*=Math.exp(-dt*8);               // occasional glitch flicker at rest
   cards.forEach((c,i)=>{ const rel=i-p, f=clamp(1-Math.abs(rel),0,1), front=Math.cos(clamp(rel*STEP,-3.14,3.14));
-    c.grp.visible=front>.1; c.mat.uniforms.uDim.value=.72+.28*clamp(front,0,1); c.mat.uniforms.uTime.value=t;
+    const side=(BG&&cam.aspect>1.15&&rel>.3)?clamp(1-(rel-.3)*2.2,.06,1):1;      // as a page background, fade upcoming cards that swing behind the detail panel
+    c.grp.visible=front>.1&&cardsA>.01; c.mat.uniforms.uDim.value=(.72+.28*clamp(front,0,1))*cardsA*side; c.mat.uniforms.uTime.value=t;
     c.mat.uniforms.uGlitch.value=f*clamp(arrive*.7+burst*.4,0,1);
     const rv=(i===revealIdx&&Math.abs(rel)<.3)?1:((hoverFront&&Math.abs(rel)<.3)?.14:0); c.mat.uniforms.uReveal.value+=(rv-c.mat.uniforms.uReveal.value)*(1-Math.exp(-dt*5));
-    c.halo.material.opacity=.16+.4*f; c.body.material.opacity=.14+.12*f;
+    c.halo.material.opacity=(.16+.4*f)*cardsA*side; c.body.material.opacity=(.14+.12*f)*cardsA*side;
     c.grp.rotation.y=c.grp.userData.a+smx*.16*f; c.grp.rotation.x=smy*.1*f;   // the front card leans toward the pointer
     c.grp.position.y=-i*DY+Math.sin(t*.5+i)*.035;
     const zs=(i===zoomIdx)?1+zoom*zoom*1.9:1; c.grp.scale.setScalar(zs); if(i===zoomIdx){ c.grp.rotation.y=c.grp.userData.a; c.grp.rotation.x=0; } });
@@ -343,7 +348,7 @@ function tick(ms){ const t=ms/1000, dt=Math.min(.05,Math.max(.001,t-last)); last
   PLEX.update(dustU.uIn.value,smx,smy);
   cam.position.x+=(smx*.55-cam.position.x)*.08; cam.position.y+=(.3-smy*.35-cam.position.y)*.08; cam.lookAt(0,-.05,0);
   cur.textContent=CARDS[clamp(Math.round(p),0,N-1)].t;
-  helix.visible=false; renderer.setRenderTarget(rt); renderer.render(scene,cam); renderer.setRenderTarget(null); helix.visible=!Q.has('solo')&&!BG;
+  helix.visible=false; renderer.setRenderTarget(rt); renderer.render(scene,cam); renderer.setRenderTarget(null); helix.visible=!Q.has('solo')&&(!BG||cardsA>.01);
   renderer.render(scene,cam);
   if(WATER&&screenTex){ const ux=mx+.5, uy=.5-my;                          // pointer in screen space, y up
     fvx+=(clamp((ux-fmx)/dt*.42,-1.3,1.3)-fvx)*.35; fvy+=(clamp((uy-fmy)/dt*.42,-1.3,1.3)-fvy)*.35; fmx=ux; fmy=uy;
@@ -372,7 +377,9 @@ if(BG){                                                    // background for the
   helix.visible=false; document.querySelectorAll('.nav,.sw,.filter,.ask,.brand,.grain').forEach(e=>e.style.display='none');
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
   addEventListener('message',e=>{ const d=e.data; if(!d||d.type!=='bg3d') return;
-    if(typeof d.progress==='number') target=clamp(d.progress,0,1)*(N-1);
+    if(typeof d.cards==='boolean') cardsOn=d.cards;
+    if(cardsOn&&typeof d.card==='number') target=clamp(d.card,0,N-1);              // Projects section: one card per scroll step
+    else if(typeof d.progress==='number') target=clamp(d.progress,0,1)*(N-1);
     if(typeof d.mx==='number'){ mx=d.mx; my=d.my; }
     if(typeof d.pause==='boolean') renderer.setAnimationLoop(d.pause?null:tick); }); }
 if(Q.has('solo')){ helix.visible=false; document.querySelectorAll('.nav,.sw,.filter,.ask,.credit').forEach(e=>e.style.display='none'); if(Q.get('solo')==='2'){ cam.fov=22; cam.updateProjectionMatrix(); } }
