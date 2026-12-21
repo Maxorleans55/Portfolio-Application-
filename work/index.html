@@ -28,7 +28,6 @@
     background:rgba(40,8,10,.3); color:#ff8f8f; font-size:15px; letter-spacing:.14em; }
   .brand { position:fixed; left:48px; top:46px; color:#eef3f4; text-decoration:none; font-size:15px; letter-spacing:.16em; text-shadow:0 0 10px #05060c; }
   .brand b { color:#ff6b6b; font-weight:500; } .brand i { font-style:normal; color:#7d8a8e; margin-left:14px; font-size:12px; }
-  .credit { position:fixed; right:14px; bottom:8px; font-size:9px; color:#5d6b70; letter-spacing:.02em; }
   @media (max-width:700px){                                  /* phones: keep the spine and cards, shrink the chrome */
     .nav { right:16px; top:16px; padding:10px 18px; font-size:12px; gap:12px; } .nav .ln { width:28px; }
     .sw { right:16px; top:64px; font-size:10px; } .sw #cur { min-width:120px; }
@@ -48,15 +47,12 @@
 <div class="filter" id="filter"></div>
 <a class="ask" id="ask"></a>
 <div id="veil" style="position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;background:#03070a;transition:none"></div>
-<!-- 模型授权要求署名，请保留这一行 / Required by the model's licence (CC BY-SA), please keep -->
-<div class="credit">Spine mesh: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan</div>
 
 <script>
   (function(){ try{ var c=document.createElement('canvas'); if(!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))) throw 0; }
-  catch(e){ location.replace('../index.html#projects'); } })();
+  catch(e){ if(!/[?&]bg/.test(location.search)) location.replace('../index.html#projects'); else document.documentElement.style.background='#07080a'; } })();
 </script>
 <script src="vendor/three.js"></script>
-<script src="model/spine.js"></script>
 <script src="images.js"></script>
 <script>
 // ── content from content.js
@@ -75,7 +71,7 @@ const CARDS=(SITE.cards||[]).map(x=>{ const base=new THREE.Color(x.color||'#7a4f
   return { c:String(x.client||''), t:String(x.title||' '), k:x.category, img:x.image, crop:x.crop||undefined, case:x.link||undefined, pal }; });
 if(!CARDS.length) CARDS.push({c:'', t:'ADD CARDS IN CONTENT.JS', pal:['#7a4ff0','#3a2a8a','#e06ad0']});
 const OPT=Object.assign({water:true,waterStrength:1,scrollSpeed:1},SITE.options||{});
-const Q=new URLSearchParams(location.search), STILL=Q.has('p')&&!Q.has('back');      // ?p=N alone = frozen frame for screenshots
+const Q=new URLSearchParams(location.search), BG=Q.has('bg'), STILL=Q.has('p')&&!Q.has('back');      // ?p=N alone = frozen frame for screenshots
 const rnd=(s=>()=>(s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909),((s^=s>>>16)>>>0)/4294967296))(20261201);
 const gauss=()=>{ let u=0,v=0; while(!u)u=rnd(); v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v); };
 
@@ -102,7 +98,6 @@ function glowTex(inner,outer){ const c=document.createElement('canvas'); c.width
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(col,'rgba(0,0,0,0)'),blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
   sp.position.set(...p); sp.scale.set(s,s,1); scene.add(sp); });
 
-// ── main subject: glass spine. Mesh data: BodyParts3D (c) DBCLS, CC BY-SA 2.1 JP — see model/来源与授权.md
 const column=new THREE.Group(); scene.add(column);
 function noiseTex(mode){ const c=document.createElement('canvas'); c.width=c.height=512; const g=c.getContext('2d');
   const r=((s)=>()=>(s=(s*16807)%2147483647)/2147483647)(mode==='c'?4211:9973);
@@ -117,15 +112,40 @@ const nC=noiseTex('c'), nR=noiseTex('r');
 const boneMat=new THREE.MeshPhysicalMaterial({ color:'#ffffff', map:nC, metalness:.6, roughness:.62, roughnessMap:nR, bumpMap:nR, bumpScale:.04,
   iridescence:1, iridescenceIOR:2.2, iridescenceThicknessRange:[120,780], clearcoat:.4, clearcoatRoughness:.3, envMapIntensity:.8 });
 const discMat=new THREE.MeshPhysicalMaterial({ color:'#b8504a', map:nC, metalness:.35, roughness:.62, roughnessMap:nR, bumpMap:nR, bumpScale:.03, iridescence:.6, envMapIntensity:.9 });
-{ const b64=s=>{ const bin=atob(s), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i); return u.buffer; };
-  const SC=31/65534, spine=new THREE.Group(); let bi=0;
-  SPINE.parts.forEach(P=>{ const q=new Int16Array(b64(P.v)), pos=new Float32Array(q.length);
-    for(let i=0;i<q.length;i+=3){ pos[i]=q[i]*SC; pos[i+1]=q[i+2]*SC; pos[i+2]=-q[i+1]*SC; }      // source is z-up, y front-back
-    const uv=new Float32Array(q.length/3*2); for(let i=0,j=0;i<pos.length;i+=3,j+=2){ uv[j]=(pos[i]+pos[i+2])*.42; uv[j+1]=pos[i+1]*.42; }
-    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
-    g.setIndex(new THREE.BufferAttribute(P.w===2?new Uint16Array(b64(P.i)):new Uint32Array(b64(P.i)),1)); g.computeVertexNormals();
-    spine.add(new THREE.Mesh(g,P.disc?discMat:boneMat)); });
-  column.add(spine); window.__spine=spine; }
+// ── main subject: a "quantum core", the tiered chandelier of a quantum computer, built in code
+//    (replaces the original BodyParts3D spine model). Stacked plates with glowing rims and chips,
+//    support rods, a glass core with a lit filament, and two fibre-optic cables spiralling round it.
+const glowMat=new THREE.MeshStandardMaterial({ color:'#ff7a6a', emissive:'#ff2a1f', emissiveIntensity:.85, roughness:.35, metalness:.1 });
+{ const H=31, Y0=15.5, core=new THREE.Group(), o=new THREE.Object3D(), up=new THREE.Vector3(0,1,0);
+  // glass core + filament
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,H,32,1,true),boneMat); core.add(shaft);
+  core.add(new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,H,10),glowMat));
+  // tiered plates (wider near the top, like the real thing), each with a glowing rim ring
+  const TIERS=17, plates=[];
+  for(let i=0;i<TIERS;i++){ const y=Y0-.6-i*(H-1.2)/(TIERS-1), r=2.25-.85*(i/(TIERS-1))+(i%2?.12:0);
+    const plate=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.16,64),i%3===1?discMat:boneMat); plate.position.y=y; core.add(plate);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(r+.02,.035,8,96),glowMat); rim.rotation.x=Math.PI/2; rim.position.y=y; core.add(rim);
+    plates.push({y,r}); }
+  // support rods between neighbouring plates, and chips sitting on each plate
+  const RODS=6, rodGeo=new THREE.CylinderGeometry(.05,.05,1,8), chipGeo=new THREE.BoxGeometry(1,1,1);
+  const rods=new THREE.InstancedMesh(rodGeo,boneMat,(TIERS-1)*RODS), chips=new THREE.InstancedMesh(chipGeo,discMat,TIERS*8), leds=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),glowMat,TIERS*8);
+  let ri=0, ci=0;
+  for(let i=0;i<TIERS;i++){ const {y,r}=plates[i];
+    if(i<TIERS-1){ const y2=plates[i+1].y, rr=Math.min(r,plates[i+1].r)*.62;
+      for(let k=0;k<RODS;k++){ const a=k/RODS*Math.PI*2+(i%2)*.26; o.position.set(Math.cos(a)*rr,(y+y2)/2,Math.sin(a)*rr); o.quaternion.identity(); o.scale.set(1,y-y2,1); o.updateMatrix(); rods.setMatrixAt(ri++,o.matrix); } }
+    for(let k=0;k<8;k++){ const a=k/8*Math.PI*2+i*.4, d=r*.72;
+      o.position.set(Math.cos(a)*d,y+.16,Math.sin(a)*d); o.rotation.set(0,-a,0); o.scale.set(.34,.14,.22); o.updateMatrix(); chips.setMatrixAt(ci,o.matrix);
+      o.position.y=y+.25; o.rotation.set(0,0,0); o.scale.setScalar(k%3===0?.05:.035); o.updateMatrix(); leds.setMatrixAt(ci,o.matrix); ci++; } }
+  // two fibre-optic cables spiralling around the outside, with LED beads along them
+  const CR=2.55, TURNS=3.5;
+  class Spiral extends THREE.Curve{ constructor(ph){ super(); this.ph=ph; } getPoint(t,v=new THREE.Vector3()){ const a=t*TURNS*Math.PI*2+this.ph, y=Y0-t*H; return v.set(Math.cos(a)*CR,y,Math.sin(a)*CR); } }
+  const BEADS=60, beads=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),glowMat,BEADS*2); let bi=0;
+  [0,Math.PI].forEach(ph=>{ const curve=new Spiral(ph);
+    core.add(new THREE.Mesh(new THREE.TubeGeometry(curve,700,.05,8,false),glowMat));
+    core.add(new THREE.Mesh(new THREE.TubeGeometry(curve,700,.11,12,false),new THREE.MeshPhysicalMaterial({color:'#ffffff',roughness:.08,metalness:0,transmission:.0,transparent:true,opacity:.16,clearcoat:1,depthWrite:false})));
+    for(let k=0;k<BEADS;k++){ curve.getPoint((k+.5)/BEADS,o.position); o.quaternion.identity(); o.scale.setScalar(.085); o.updateMatrix(); beads.setMatrixAt(bi++,o.matrix); } });
+  [rods,chips,leds,beads].forEach(m=>{ m.instanceMatrix.needsUpdate=true; core.add(m); });
+  column.add(core); window.__core=core; }
 
 // ── particles: fine dust clouds
 function dotTex(){ const c=document.createElement('canvas'); c.width=c.height=32; const g=c.getContext('2d'); const gr=g.createRadialGradient(16,16,0,16,16,16);
@@ -297,12 +317,13 @@ function size(){ renderer.setSize(innerWidth,innerHeight,false); cam.aspect=inne
 
 function tick(ms){ const t=ms/1000, dt=Math.min(.05,Math.max(.001,t-last)); last=t;
   if(hold){ target=clamp(target+hold*dt*2.2,-.15,N-1+.15); idle=performance.now(); }   // key held: even speed, about two cards a second
-  if(!STILL && !drag && !hold && performance.now()-idle>220){                     // hand has stopped: finish the move in the direction it was going
+  if(!STILL && !BG && !drag && !hold && performance.now()-idle>220){                     // hand has stopped: finish the move in the direction it was going
     const d=target-gStart; let goal=Math.abs(d)>.14 ? (d>0?Math.max(Math.round(target),gStart+1):Math.min(Math.round(target),gStart-1)) : gStart;
     goal=clamp(goal,0,N-1); target+=(goal-target)*(1-Math.exp(-dt*4.5)); if(Math.abs(goal-target)<.002){ target=goal; gStart=goal; } }
   p+=(target-p)*(1-Math.exp(-dt*16));                                   // follows the hand closely, so a steady swipe turns it at a steady speed
   const now_i=clamp(Math.round(p),0,N-1); if(now_i!==shown){ shown=now_i; arrive=1; revealIdx=-1; } arrive*=Math.exp(-dt*4.5);
   rig.rotation.y=-p*STEP+.04; rig.position.y=p*DY+.28;                   // the camera appears to travel down the spine
+  if(BG) rig.position.x=cam.aspect>1.15?Math.min(7.6,3.1*cam.aspect):0;         // as a page background, keep the core off to the right of the text
   smx+=(mx-smx)*.06; smy+=(my-smy)*.06;
   if(Math.random()<dt*.22) burst=1; burst*=Math.exp(-dt*8);               // occasional glitch flicker at rest
   cards.forEach((c,i)=>{ const rel=i-p, f=clamp(1-Math.abs(rel),0,1), front=Math.cos(clamp(rel*STEP,-3.14,3.14));
@@ -319,7 +340,7 @@ function tick(ms){ const t=ms/1000, dt=Math.min(.05,Math.max(.001,t-last)); last
   clusters.children.forEach(c=>{ c.position.y=Math.sin(t*.45+c.userData.ph)*.14; });
   cam.position.x+=(smx*.55-cam.position.x)*.08; cam.position.y+=(.3-smy*.35-cam.position.y)*.08; cam.lookAt(0,-.05,0);
   cur.textContent=CARDS[clamp(Math.round(p),0,N-1)].t;
-  helix.visible=false; renderer.setRenderTarget(rt); renderer.render(scene,cam); renderer.setRenderTarget(null); helix.visible=!Q.has('solo');
+  helix.visible=false; renderer.setRenderTarget(rt); renderer.render(scene,cam); renderer.setRenderTarget(null); helix.visible=!Q.has('solo')&&!BG;
   renderer.render(scene,cam);
   if(WATER&&screenTex){ const ux=mx+.5, uy=.5-my;                          // pointer in screen space, y up
     fvx+=(clamp((ux-fmx)/dt*.42,-1.3,1.3)-fvx)*.35; fvy+=(clamp((uy-fmy)/dt*.42,-1.3,1.3)-fvy)*.35; fmx=ux; fmy=uy;
@@ -339,6 +360,12 @@ document.querySelectorAll('.nav a, a.ask').forEach(el=>{ const u=el.getAttribute
   el.addEventListener('click',e=>{ e.preventDefault(); if(/(^|\/)index\.html$/.test(u)) return;
     veil.style.transition='opacity .35s ease'; veil.style.opacity='1'; setTimeout(()=>location.href=u,380); }); });
 addEventListener('pageshow',e=>{ if(e.persisted){ leaving=false; zoomTo=0; veil.style.transition='opacity .4s'; veil.style.opacity='0'; } });
+if(BG){                                                    // background for the portfolio: scroll + mouse come from the parent page
+  helix.visible=false; document.querySelectorAll('.nav,.sw,.filter,.ask,.brand,.grain').forEach(e=>e.style.display='none');
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+  addEventListener('message',e=>{ const d=e.data; if(!d||d.type!=='bg3d') return;
+    if(typeof d.progress==='number') target=clamp(d.progress,0,1)*(N-1);
+    if(typeof d.mx==='number'){ mx=d.mx; my=d.my; } }); }
 if(Q.has('solo')){ helix.visible=false; document.querySelectorAll('.nav,.sw,.filter,.ask,.credit').forEach(e=>e.style.display='none'); if(Q.get('solo')==='2'){ cam.fov=22; cam.updateProjectionMatrix(); } }
 size(); renderer.setAnimationLoop(tick);
 </script>

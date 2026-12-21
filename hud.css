@@ -671,3 +671,28 @@ nav.navbar a.nav-3d { color: var(--hud); }
     .helix-controls { gap: 0.5rem; }
     .hx-btn { min-width: 3.6rem; height: 3.6rem; padding: 0 0.9rem; }
 }
+
+/* ── full-page 3D background (bg3d.js) ── */
+.bg3d {
+    position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
+    z-index: -2; pointer-events: none; opacity: 0; transition: opacity 1.6s ease;
+    background: #07080a;
+}
+.bg3d.is-ready { opacity: 1; }
+.bg3d-shade {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(7, 8, 10, 0.55), rgba(7, 8, 10, 0.25) 55%, rgba(7, 8, 10, 0.1)),
+        radial-gradient(ellipse 70% 80% at 50% 45%, transparent, rgba(7, 8, 10, 0.6) 100%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+/* with the 3D layer on, the body itself no longer paints the grid */
+.has-bg3d body { background-image: none; background-color: #07080a; }
+@media (max-width: 900px) { .bg3d-shade { background-color: rgba(7, 8, 10, 0.45); } }
+/* text-heavy blocks get a little more backing so they stay readable over the scene */
+.has-bg3d .home-content { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); }
+.has-bg3d .section-header h2 { text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9); }
+.has-bg3d .console, .has-bg3d .timeline-card, .has-bg3d .contact-form, .has-bg3d .helix-panel { background-color: rgba(8, 9, 12, 0.78); }
+.has-bg3d .helix-stage { background: radial-gradient(ellipse 45% 55% at 50% 50%, rgba(255, 90, 90, 0.08), transparent 70%), rgba(5, 6, 8, 0.72); }

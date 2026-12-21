@@ -34,7 +34,8 @@ A modern, fully responsive **personal portfolio website** built from scratch usi
 |--------|-------------|
 | **HUD Interface** | Heads-up-display theme: grid backdrop, scanlines, corner-bracket panels, live telemetry readouts |
 | **3D Spiral Projects** | Projects orbit a CSS 3D helix — drag/swipe with momentum, arrow keys, auto-spin, click to focus, HUD detail panel, list-view fallback |
-| **3D Spine View** | Immersive full-screen page (`work/`): projects on glass cards spiralling around a 3D spine, built on [spine-portfolio](https://github.com/qinxinyu0408/spine-portfolio) |
+| **3D Background** | The whole page sits on a live Three.js scene: a quantum-computer core with spiralling fibre cables and particle clouds that the camera travels down as you scroll |
+| **3D Work View** | Immersive full-screen page (`work/`): projects on glass cards spiralling around the quantum core, built on [spine-portfolio](https://github.com/qinxinyu0408/spine-portfolio) |
 | **Tech Stack Console** | Radial language gauge and filterable stack modules analyzed from 45 repos; each tool shows how many projects use it and jumps to one in the spiral |
 |  **Typing Animation** | Hero section with animated occupation text |
 | **Spinning Glow Ring** | Conic-gradient animated ring around profile image |
@@ -68,7 +69,8 @@ Portfolio-Application-/
 ├── hud.css          # HUD theme layer
 ├── helix.js         # 3D spiral project display + HUD readouts
 ├── stack.js         # Tech stack gauge, filters and tool → project links
-├── work/            # 3D spine view (Three.js); see work/README.md for credits and how to update
+├── bg3d.js          # Full-page 3D background (loads work/ in background mode)
+├── work/            # 3D scene + immersive project view (Three.js); see work/README.md
 ├── main.png         # Profile photo
 └── README.md        # Project documentation
 ```
@@ -127,8 +129,7 @@ A huge thank you to my collaborator who made this project even better!
 
 ## Credits
 
-- 3D spine view built on [spine-portfolio](https://github.com/qinxinyu0408/spine-portfolio) by qinxinyu0408 (MIT).
-- Spine model: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.
+- 3D scene and project view built on [spine-portfolio](https://github.com/qinxinyu0408/spine-portfolio) by qinxinyu0408 (MIT). The original spine model was replaced with a procedural quantum-computer core.
 - three.js (MIT), Oxanium font (SIL OFL 1.1).
 
 ---
