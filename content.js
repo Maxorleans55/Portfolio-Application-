@@ -314,7 +314,7 @@ window.SITE = {
       "category": "about",
       "color": "#2a50e8",
       "image": "max.jpg",
-      "crop": [0, 0.16, 1, 0.62]
+      "crop": [0, 0.25, 1, 0.68]
     },
     {
       "type": "stack",
