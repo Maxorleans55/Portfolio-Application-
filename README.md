@@ -34,7 +34,7 @@ A modern, fully responsive **personal portfolio website** built from scratch usi
 |--------|-------------|
 | **HUD Interface** | Heads-up-display theme: grid backdrop, scanlines, corner-bracket panels, live telemetry readouts |
 | **3D Projects** | The Projects section is the immersive 3D view itself: cards spin around the quantum core (drag sideways, swipe, ← →), click to open; plain cards only appear without WebGL |
-| **3D Background** | The whole page sits on a live Three.js scene: a quantum-computer core with spiralling fibre cables and clouds of voxel data fragments that the camera travels down as you scroll |
+| **3D Background** | The whole page sits on a live Three.js scene: a quantum-computer core with spiralling fibre cables and a glowing plexus network (nodes that link up and light near your pointer) that the camera travels down as you scroll |
 | **3D Work View** | Immersive full-screen page (`work/`): projects on glass cards spiralling around the quantum core, built on [spine-portfolio](https://github.com/qinxinyu0408/spine-portfolio) |
 | **Tech Stack Console** | Radial language gauge and filterable stack modules analyzed from 45 repos; each tool shows how many projects use it and jumps to one in the spiral |
 |  **Typing Animation** | Hero section with animated occupation text |
