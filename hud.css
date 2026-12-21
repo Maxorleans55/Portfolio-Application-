@@ -651,3 +651,23 @@ footer { background: transparent; border-top: 1px solid var(--line); font-family
     .lang-fill, .ring-seg { transition: none; }
     .stack-mod { animation: none; }
 }
+
+/* ── links into the 3D spine page (work/) ── */
+.spine-cta {
+    display: inline-flex; align-items: center; gap: 1rem; margin-top: 2.2rem;
+    font: 500 1.15rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text); padding: 1.1rem 1.8rem; border: 1px solid var(--line-strong);
+    background: rgba(255, 107, 107, 0.06); transition: all 0.25s;
+}
+.spine-cta i { color: var(--hud); transition: transform 0.25s; }
+.spine-cta:hover { background: var(--hud); color: #0a0a0a; box-shadow: 0 0 24px var(--red-glow); }
+.spine-cta:hover i { color: #0a0a0a; transform: translateX(4px); }
+.spine-cta-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--hud); box-shadow: 0 0 8px var(--hud); animation: pulseDot 1.6s infinite; }
+.hx-btn { text-decoration: none; }
+.hx-btn-hot { background: rgba(255, 107, 107, 0.14); color: var(--text); }
+nav.navbar a.nav-3d { color: var(--hud); }
+@media (max-width: 600px) {
+    .spine-cta { font-size: 1rem; letter-spacing: 0.1em; padding: 1rem 1.4rem; }
+    .helix-controls { gap: 0.5rem; }
+    .hx-btn { min-width: 3.6rem; height: 3.6rem; padding: 0 0.9rem; }
+}
